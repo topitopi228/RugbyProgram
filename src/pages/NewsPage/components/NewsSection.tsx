@@ -8,6 +8,7 @@ interface NewsItem {
     description: string;
     expense: string;
     image?: string;
+    imagePosition?: string;
 }
 
 interface NewsSectionProps {
@@ -52,9 +53,21 @@ const NewsSection: React.FC<NewsSectionProps> = ({ news, language }) => {
         <span className={`inline-block h-1 w-8 rounded-full ${isBlue ? 'bg-brand-blue' : 'bg-brand-yellow'}`} />
     );
 
+    // Per-photo focal point (horizontal vertical). Use "center 30%" to show more top, "center 70%" for more bottom.
+    const imagePositionById: Record<number, string> = {
+        12: 'object-[center_55%]',
+        15: 'object-[center_45%]',
+        29: 'object-[center_45%]',
+        30: 'object-[center_45%]',
+        13: 'object-[center_40%]',
+        19: 'object-[center_45%]',
+        20: 'object-[center_40%]',
+    };
+
     const renderCard = (item: NewsItem, index: number, variant: 'featured' | 'grid') => {
         const isHovered = hoveredId === item.id;
         const isBlue = index % 2 === 1;
+        const imagePosition = item.imagePosition || imagePositionById[item.id] || 'object-[center_40%]';
         const accentText = isBlue ? 'text-brand-blue-light' : 'text-brand-yellow';
         const accentLine = isBlue ? 'bg-brand-blue' : 'bg-brand-yellow';
         const accentBorderHover = isBlue ? 'hover:border-brand-blue/50' : 'hover:border-brand-yellow/50';
@@ -80,7 +93,7 @@ const NewsSection: React.FC<NewsSectionProps> = ({ news, language }) => {
 
                     {/* Image */}
                     {item.image && (
-                        <div className={`relative overflow-hidden flex-shrink-0 ${isFeatured ? 'w-full md:w-[52%] h-64 sm:h-80 md:h-auto md:min-h-[420px]' : 'w-full h-56 sm:h-60'}`}>
+                        <div className={`relative overflow-hidden flex-shrink-0 bg-neutral-900 ${isFeatured ? 'w-full md:w-[52%] aspect-[4/3] md:aspect-auto md:min-h-[420px]' : 'w-full aspect-[4/3]'}`}>
                             <img
                                 src={item.image}
                                 alt={item.title}
@@ -91,15 +104,12 @@ const NewsSection: React.FC<NewsSectionProps> = ({ news, language }) => {
                                     const target = e.target as HTMLImageElement;
                                     target.src = '/backmaj.webp';
                                 }}
-                                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                                className={`absolute inset-0 w-full h-full object-cover ${imagePosition} transition-transform duration-700 ease-out group-hover:scale-[1.03]`}
                             />
-                            {/* overlays */}
-                            <div className="absolute inset-0 bg-gradient-to-t from-[#111111] via-black/20 to-transparent opacity-80 md:opacity-60" />
-                            <div className="absolute inset-0 bg-gradient-to-r from-transparent to-transparent md:group-hover:from-transparent" />
 
                             {/* Date badge */}
                             <div className="absolute top-5 left-5 z-20">
-                                <div className="inline-flex items-center gap-2 bg-black/70 backdrop-blur-md border border-white/10 text-white px-4 py-2 rounded-full text-[11px] font-semibold uppercase tracking-[0.18em] shadow-lg">
+                                <div className="inline-flex items-center gap-2 bg-black/65 backdrop-blur-md border border-white/15 text-white px-4 py-2 rounded-full text-[11px] font-semibold uppercase tracking-[0.18em] shadow-lg">
                                     <span className={`h-1.5 w-1.5 rounded-full ${accentLine}`} />
                                     {item.date}
                                 </div>
@@ -107,7 +117,7 @@ const NewsSection: React.FC<NewsSectionProps> = ({ news, language }) => {
 
                             {/* index number */}
                             <div className="absolute bottom-4 right-5 z-20">
-                                <span className="text-white/10 font-black text-6xl leading-none select-none tabular-nums">
+                                <span className="text-white/20 font-black text-6xl leading-none select-none tabular-nums drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]">
                                     {String(item.id).padStart(2, '0')}
                                 </span>
                             </div>
