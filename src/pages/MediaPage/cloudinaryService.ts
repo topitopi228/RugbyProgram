@@ -121,7 +121,7 @@ const STATIC_IMAGES: Record<string, string[]> = {
         'v1780652043/4_pvvxwy',
 
     ],
-    'austria2026': [
+    'azerbaijan2026': [
         // Фото скоро буде додано
     ],
     'britain2026': [
@@ -201,10 +201,10 @@ const getTitleForEvent = (eventId: EventCategory): { UA: string; EN: string; HUN
             EN: 'Italy 2026',
             HUN: 'Olaszország 2026',
         },
-        austria2026: {
-            UA: 'Австрія 2026',
-            EN: 'Austria 2026',
-            HUN: 'Ausztria 2026',
+        azerbaijan2026: {
+            UA: 'Баку, Азербайджан 2026',
+            EN: 'Baku, Azerbaijan 2026',
+            HUN: 'Baku, Azerbajdzsán 2026',
         },
         other: {
             UA: 'Інше',
@@ -231,7 +231,7 @@ export const loadAllCloudinaryImages = async (): Promise<MediaItem[]> => {
         { folder: 'batumi2025', eventId: 'batumi2025' as EventCategory },
         { folder: 'newzealand2026', eventId: 'newzealand2026' as EventCategory },
         { folder: 'italy2026', eventId: 'italy2026' as EventCategory },
-        { folder: 'austria2026', eventId: 'austria2026' as EventCategory },
+        { folder: 'azerbaijan2026', eventId: 'azerbaijan2026' as EventCategory },
         { folder: 'etc', eventId: 'other' as EventCategory },
     ];
 

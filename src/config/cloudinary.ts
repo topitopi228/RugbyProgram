@@ -51,7 +51,7 @@ export const EVENT_FOLDERS = {
     dragobrat2025: 'dragobrat2025',
     italy2026: 'italy2026',
     france2026: 'france2026',
-    austria2026: 'austria2026',
+    azerbaijan2026: 'azerbaijan2026',
     britain2026: 'britain2026',
     other: 'etc', // Папка для "інших" фото
 } as const;

@@ -22,7 +22,7 @@ export type EventCategory =
     | 'batumi2025'
     | 'newzealand2026'
     | 'italy2026'
-    | 'austria2026'
+    | 'azerbaijan2026'
     | 'other';
 
 export interface EventCategoryInfo {
@@ -643,11 +643,11 @@ export const eventCategories: EventCategoryInfo[] = [
         location: { UA: 'Італія', EN: 'Italy', HUN: 'Olaszország' }
     },
     {
-        id: 'austria2026',
-        folder: 'austria2026',
-        name: { UA: 'Австрія 2026', EN: 'Austria 2026', HUN: 'Ausztria 2026' },
-        date: '18-21 Червня 2026',
-        location: { UA: 'Австрія', EN: 'Austria', HUN: 'Ausztria' }
+        id: 'azerbaijan2026',
+        folder: 'azerbaijan2026',
+        name: { UA: 'Баку, Азербайджан 2026', EN: 'Baku, Azerbaijan 2026', HUN: 'Baku, Azerbajdzsán 2026' },
+        date: '29 Листопада - 9 Грудня 2026',
+        location: { UA: 'Азербайджан', EN: 'Azerbaijan', HUN: 'Azerbajdzsán' }
     }
 ];
 
