@@ -1,83 +1,107 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Brand palette: black base + national-team yellow & blue accents.
-   Blue is tuned brighter/more saturated than a flag-blue so it actually
-   pops as text/borders on a black background instead of reading muddy/dull. */
+/* Brand palette: black base + national-team yellow & blue accents. */
 @theme {
     --color-brand-yellow: #FFD100;
     --color-brand-yellow-dim: #E0B400;
     --color-brand-blue: #1863DC;
     --color-brand-blue-light: #4C9AFF;
+    --color-surface: #111111;
+    --color-surface-2: #161616;
 }
 
-/* Smooth Scroll like g2esports.com */
 html {
     scroll-behavior: smooth;
 }
 
 body {
     overflow-x: hidden;
-    background-color: #000;
+    background-color: #050505;
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+::selection {
+    background: rgba(255, 209, 0, 0.28);
+    color: #fff;
+}
+
+/* Accessible, consistent focus */
+:focus-visible {
+    outline: 2px solid rgba(255, 209, 0, 0.9);
+    outline-offset: 2px;
 }
 
 /*
- * Give the flat black background a bit of depth/texture instead of being
- * pure flat #000 everywhere — a very faint diagonal weave + two soft color
- * glows (yellow/blue), kept subtle on purpose. Written as plain (unlayered)
- * CSS so it always wins over Tailwind's own `@layer utilities` bg-black rule,
- * meaning every element using the `bg-black` utility automatically gets it.
+ * Premium dark background with subtle depth.
+ * Unlayered so it wins over Tailwind bg-black utility.
  */
 .bg-black {
-    background-color: #000;
+    background-color: #050505;
     background-image:
-        radial-gradient(circle at 12% 8%, rgba(24, 99, 220, 0.10), transparent 40%),
-        radial-gradient(circle at 88% 92%, rgba(255, 209, 0, 0.05), transparent 42%),
-        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.018) 0px, rgba(255, 255, 255, 0.018) 1px, transparent 1px, transparent 9px);
+        radial-gradient(ellipse 60% 40% at 15% 0%, rgba(24, 99, 220, 0.16), transparent 60%),
+        radial-gradient(ellipse 50% 35% at 85% 100%, rgba(255, 209, 0, 0.08), transparent 60%),
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,0.015), transparent 55%);
 }
 
-/* Real photography gets a touch more punch/contrast so it doesn't look washed out */
-img.object-cover {
-    filter: contrast(1.08) saturate(1.12);
-}
-
-/*
- * Cards/panels need to visibly separate from the textured black page
- * background, not just sit flush on top of it — a touch lighter fill,
- * a slightly stronger border and a soft drop shadow so they "lift" off
- * the page. Unlayered on purpose so it overrides Tailwind's utilities
- * everywhere these classes are used, without editing every component.
- */
+/* Surfaces: lifted, premium panels */
 .bg-neutral-950 {
-    background-color: #111111;
-    box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.05) inset, 0 14px 30px -18px rgba(0, 0, 0, 0.9);
+    background-color: #111214;
+    background-image: linear-gradient(180deg, rgba(255,255,255,0.025) 0%, rgba(255,255,255,0.0) 100%);
+    box-shadow:
+        0 1px 0 0 rgba(255, 255, 255, 0.06) inset,
+        0 0 0 1px rgba(255, 255, 255, 0.04),
+        0 18px 40px -24px rgba(0, 0, 0, 0.9);
 }
 
+.bg-neutral-900 {
+    background-color: #16181b;
+}
+
+/* Softer, more refined borders */
 .border-white\/10 {
-    border-color: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.10);
 }
 
 .border-white\/15 {
-    border-color: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.16);
 }
 
 .border-white\/20 {
-    border-color: rgba(255, 255, 255, 0.28);
+    border-color: rgba(255, 255, 255, 0.22);
 }
 
-/* Primary yellow CTAs/accents get a soft glow so they read as the clear focal point */
+/* Brand accents */
 .bg-brand-yellow {
-    box-shadow: 0 4px 16px -4px rgba(255, 209, 0, 0.4);
+    box-shadow: 0 8px 24px -10px rgba(255, 209, 0, 0.55);
+}
+
+.text-brand-yellow {
+    text-shadow: 0 0 40px rgba(255, 209, 0, 0.08);
+}
+
+/* Real photography polish */
+img.object-cover {
+    filter: saturate(1.06) contrast(1.04);
+}
+
+/* Subtle premium divider utility */
+.section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,209,0,0.35), rgba(24,99,220,0.35), transparent);
 }
 
 * {
     scroll-behavior: smooth;
 }
 
-/* Lazy loading placeholder (static, no animation) */
+/* Lazy loading placeholder */
 img[loading="lazy"]:not(.no-shimmer) {
     background: #171717;
 }
@@ -86,18 +110,15 @@ img[loading="lazy"].loaded {
     background: none;
 }
 
-/* Disable placeholder for sponsor logos */
 img[loading="lazy"].no-shimmer {
     background: none;
 }
 
-/* Video optimization */
 video {
     will-change: transform;
     content-visibility: auto;
 }
 
-/* Content visibility для покращення rendering */
 .news-card,
 .team-card,
 .sponsor-card {
@@ -105,19 +126,16 @@ video {
     contain-intrinsic-size: 0 500px;
 }
 
-/* Оптимізація анімацій - використовувати GPU */
 .animate-gpu {
     transform: translateZ(0);
     backface-visibility: hidden;
     perspective: 1000px;
 }
 
-/* Зменшити repaint для hover ефектів */
 .hover-optimize {
     will-change: transform, opacity;
 }
 
-/* Reduce motion for accessibility */
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -129,7 +147,7 @@ video {
     }
 }
 
-/* Infinite scrolling ticker/marquee (used for footer ticker & partner logos) */
+/* Marquee */
 @keyframes marquee {
     0% { transform: translateX(0); }
     100% { transform: translateX(-50%); }
@@ -139,7 +157,7 @@ video {
     animation: marquee 28s linear infinite;
 }
 
-/* Purposeful, subtle one-shot entrance animation (not looping/decorative) */
+/* Entrance animation */
 @keyframes fade-up {
     from {
         opacity: 0;
@@ -158,3 +176,20 @@ video {
 .animate-fade-up-1 { animation-delay: 0.1s; }
 .animate-fade-up-2 { animation-delay: 0.2s; }
 .animate-fade-up-3 { animation-delay: 0.3s; }
+
+/* Premium scrollbar (webkit) */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+::-webkit-scrollbar-track {
+    background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+    background: #2a2a2a;
+    border-radius: 999px;
+    border: 2px solid #0a0a0a;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #3a3a3a;
+}
