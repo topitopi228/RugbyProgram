@@ -203,6 +203,14 @@ const NewsPage = () => {
                     description: 'У Батумі завершилися навчально-тренувальні збори збірної U18, які стали важливим етапом підготовки до майбутнього чемпіоншипу. Протягом зборів гравці працювали над удосконаленням технічних і тактичних навичок, командною взаємодією та підвищенням ігрової майстерності. Особливо важливим стало залучення до тренувального процесу гравців 2009 року народження, які отримали можливість проявити себе та здобути цінний досвід у складі команди.\n\nВажливою частиною підготовки стала участь у міжнародному турнірі в місті Поті, де наша команда зустрілася з місцевими колективами та за підсумками змагань виборола перше місце! Ця перемога стала результатом наполегливої роботи гравців, злагоджених командних дій і прагнення досягати найвищих результатів.\n\nЗавершення зборів у Грузії ознаменувало початок нового етапу підготовки — до чемпіонату Європи-2027 з регбі-7, який відбудеться в місті Прага. Попереду багато роботи, нові виклики та відповідальні матчі, до яких команда готуватиметься з максимальною віддачею.\n\nДякуємо всім тренерам, організаторам, партнерам і кожному, хто долучився до проведення зборів та підтримує розвиток українського регбі. Продовжуємо працювати, ставити перед собою амбітні цілі та гідно представляти Україну на міжнародній арені!',
                     expense: '12900',
                     image: '/news30.webp'
+                },
+                {
+                    id: 24,
+                    date: '29 Листопада - 9 Грудня 2026',
+                    title: 'Завершено міжнародні навчально-тренувальні збори в Баку',
+                    description: 'У місті Баку (Азербайджан) завершилися міжнародні навчально-тренувальні збори юнацької національної збірної команди України з регбі-7 U16. Цей етап став одним із ключових у підготовці команди до міжнародного сезону 2027 року. Упродовж семи днів спортсмени працювали за насиченою програмою: техніка, тактика, фізична та психологічна підготовка. Було заплановано контрольні матчі та спільні тренування з грузинськими командами. Дякуємо всім, хто долучився до організації зборів і підтримує розвиток українського регбі!',
+                    expense: '16 900',
+                    image: '/baku.webp'
                 }
 
             ]
@@ -387,6 +395,14 @@ const NewsPage = () => {
                     description: 'In Batumi, our team\'s training camp has concluded, which became an important stage of preparation for future international competitions. During the camp, players worked on improving technical and tactical skills, team interaction, and enhancing game mastery. Particularly important was the inclusion of players born in 2009 in the training process, who had the opportunity to prove themselves and gain valuable experience as part of the team.\n\nAn important part of the preparation was participation in an international tournament in Poti, where our team met local teams and won first place in the competition! This victory was the result of the players\' hard work, coordinated team actions, and the drive to achieve the highest results.\n\nThe completion of the camp in Georgia marked the beginning of a new stage of preparation — for the European Championship 2027 in rugby-7, which will take place in Prague. Ahead is a lot of work, new challenges, and responsible matches for which the team will prepare with maximum dedication.\n\nWe thank all the coaches, organizers, partners, and everyone who contributed to the camp and supports the development of Ukrainian rugby. We continue to work, set ambitious goals, and represent Ukraine worthily on the international stage!',
                     expense: '12900',
                     image: '/news30.webp'
+                },
+                {
+                    id: 24,
+                    date: 'November 29 - December 9, 2026',
+                    title: 'International Training Camp in Baku Completed',
+                    description: 'The international training camp of the Ukraine U16 Rugby-7 National Team has concluded in Baku, Azerbaijan. This stage became one of the key steps in the team\'s preparation for the 2027 international season. Over seven days, the athletes followed an intensive programme covering technique, tactics, physical and psychological preparation. Test matches and joint training sessions with Georgian teams were planned. We thank everyone who contributed to the organisation of the camp and supports the development of Ukrainian rugby!',
+                    expense: '16 900',
+                    image: '/baku.webp'
                 }
 ]
         },
@@ -572,6 +588,14 @@ const NewsPage = () => {
                     description: 'Batumban befejeződött csapatunk edzőtábora, amely fontos szakasz volt a jövőbeli nemzetközi versenyekre való felkészülésben. A tábor során a játékosok a technikai és taktikai készségek, a csapatmunka és a játéktudás javításán dolgoztak. Különösen fontos volt a 2009-ben született játékosok bevonása a edzési folyamatba, akik lehetőséget kaptak a bizonyításra és értékes tapasztalatot szereztek a csapat részeként.\n\nA felkészülés fontos része volt a részvétel egy nemzetközi tornán Potiban, ahol csapatunk találkozott a helyi csapatokkal és a verseny eredményeként első helyezést ért el! Ez a győzelem a játékosok kemény munkájának, a koordinált csapatmunkának és a legmagasabb eredmények elérésére való törekvésnek volt az eredménye.\n\nA grúziai tábor befejezése egy új felkészülési szakasz kezdetét jelölte — a 2027-es rögbi-7 Európa-bajnokságra, amely Prágában kerül megrendezésre. Előttünk sok munka, új kihívások és felelős mérkőzések állnak, amelyekre a csapat maximális elkötelezettséggel készül.\n\nKöszönjük minden edzőnek, szervezőnek, partnernek és mindenkinek, aki hozzájárult a tábor megszervezéséhez és támogatja az ukrán rögbi fejlődését. Folytatjuk a munkát, ambiciózus célokat tűzünk ki és méltóképpen képviseljük Ukrajnát a nemzetközi színpadon!',
                     expense: '12900',
                     image: '/news30.webp'
+                },
+                {
+                    id: 24,
+                    date: '2026. november 29. - december 9.',
+                    title: 'Befejeződött a nemzetközi edzőtábor Bakuban',
+                    description: 'Bakuban (Azerbajdzsán) befejeződött az ukrán U16-os rögbi-7-es válogatott nemzetközi edzőtábora. Ez a szakasz a 2027-es nemzetközi szezonra való felkészülés egyik kulcsfontosságú lépése volt. Hét nap alatt a sportolók intenzív programot teljesítettek: technika, taktika, fizikai és pszichológiai felkészítés. Ellenőrző mérkőzéseket és közös edzéseket terveztek grúz csapatokkal. Köszönjük mindenkinek, aki hozzájárult a tábor megszervezéséhez és támogatja az ukrán rögbi fejlődését!',
+                    expense: '16 900',
+                    image: '/baku.webp'
                 }
 ]
         }
