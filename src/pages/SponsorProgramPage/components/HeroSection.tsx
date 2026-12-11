@@ -9,9 +9,9 @@ const HeroSection: React.FC<HeroSectionProps> = ({ language }) => {
 
     return (
         <div className="relative w-full overflow-hidden bg-black mt-20">
-            <div className="flex flex-col lg:flex-row">
+            <div className="flex flex-col lg:flex-row lg:items-stretch">
                 {/* Text Column */}
-                <div className="relative w-full lg:w-[55%] flex items-center order-2 lg:order-1 bg-gradient-to-br from-black via-black to-brand-blue/10 px-4 sm:px-6 lg:px-12 py-14 lg:py-0">
+                <div className="relative w-full lg:w-[50%] flex items-center order-2 lg:order-1 bg-gradient-to-br from-black via-black to-brand-blue/10 px-4 sm:px-6 lg:px-12 py-14 lg:py-16">
                     <div className="max-w-xl mx-auto md:mx-0 md:ml-auto md:mr-0 w-full">
                         <span className="animate-fade-up inline-block mb-5 px-4 py-2 border border-brand-yellow/40 text-xs font-semibold uppercase tracking-wider text-brand-yellow">
                             {language === 'UA'
@@ -58,8 +58,8 @@ const HeroSection: React.FC<HeroSectionProps> = ({ language }) => {
                 </div>
 
                 {/* Image Column */}
-                <div className="relative w-full lg:w-[45%] order-1 lg:order-2 lg:self-center">
-                    <div className="relative w-full aspect-[1600/997] border border-white/10 border-l-4 md:border-l-4 border-l-brand-yellow overflow-hidden bg-black">
+                <div className="relative w-full lg:w-[50%] order-1 lg:order-2">
+                    <div className="relative w-full aspect-[1600/997] lg:absolute lg:inset-0 lg:aspect-auto border-y border-r border-white/10 lg:border-l-4 lg:border-l-brand-yellow overflow-hidden bg-black">
                         <picture className="block w-full h-full">
                             <source
                                 media="(max-width: 768px)"
@@ -71,7 +71,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ language }) => {
                                 alt="Rugby team"
                                 fetchPriority="high"
                                 loading="eager"
-                                className="w-full h-full object-cover"
+                                className="w-full h-full object-cover object-center"
                             />
                         </picture>
                         {/* Corner accent */}
