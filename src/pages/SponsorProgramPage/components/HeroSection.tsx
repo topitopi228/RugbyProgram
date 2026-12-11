@@ -9,9 +9,9 @@ const HeroSection: React.FC<HeroSectionProps> = ({ language }) => {
 
     return (
         <div className="relative w-full overflow-hidden bg-black mt-20">
-            <div className="flex flex-col md:flex-row md:min-h-[70vh]">
+            <div className="flex flex-col lg:flex-row">
                 {/* Text Column */}
-                <div className="relative w-full md:w-[55%] flex items-center order-2 md:order-1 bg-gradient-to-br from-black via-black to-brand-blue/10 px-4 sm:px-6 lg:px-12 py-14 md:py-0">
+                <div className="relative w-full lg:w-[55%] flex items-center order-2 lg:order-1 bg-gradient-to-br from-black via-black to-brand-blue/10 px-4 sm:px-6 lg:px-12 py-14 lg:py-0">
                     <div className="max-w-xl mx-auto md:mx-0 md:ml-auto md:mr-0 w-full">
                         <span className="animate-fade-up inline-block mb-5 px-4 py-2 border border-brand-yellow/40 text-xs font-semibold uppercase tracking-wider text-brand-yellow">
                             {language === 'UA'
@@ -58,23 +58,22 @@ const HeroSection: React.FC<HeroSectionProps> = ({ language }) => {
                 </div>
 
                 {/* Image Column */}
-                <div className="relative w-full md:w-[45%] order-1 md:order-2 h-[320px] md:h-auto">
-                    <div className="relative h-full w-full border border-white/10 border-l-4 md:border-l-4 border-l-brand-yellow overflow-hidden">
-                        <picture>
+                <div className="relative w-full lg:w-[45%] order-1 lg:order-2 lg:self-center">
+                    <div className="relative w-full aspect-[1600/997] border border-white/10 border-l-4 md:border-l-4 border-l-brand-yellow overflow-hidden bg-black">
+                        <picture className="block w-full h-full">
                             <source
                                 media="(max-width: 768px)"
-                                srcSet="/background_main_page.webp"
+                                srcSet="/hero-main.webp"
                                 type="image/webp"
                             />
                             <img
-                                src="/background_main_page.webp"
+                                src="/hero-main.webp"
                                 alt="Rugby team"
                                 fetchPriority="high"
                                 loading="eager"
-                                className="w-full h-full object-cover object-[center_45%]"
+                                className="w-full h-full object-cover"
                             />
                         </picture>
-                        <div className="absolute inset-0 bg-black/30"></div>
                         {/* Corner accent */}
                         <div className="absolute top-0 right-0 w-16 h-16 border-t-4 border-r-4 border-brand-blue/70"></div>
                     </div>
